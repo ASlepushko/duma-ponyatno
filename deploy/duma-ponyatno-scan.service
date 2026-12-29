@@ -1,0 +1,22 @@
+[Unit]
+Description=Duma Ponyatno public legislative source collection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=duma-editor
+Group=duma-editor
+WorkingDirectory=/opt/duma-ponyatno
+StateDirectory=duma-ponyatno
+Environment=DUMA_DB=/var/lib/duma-ponyatno/editor.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/duma-ponyatno/duma.py scan --lookback 2
+TimeoutStartSec=300
+MemoryMax=128M
+CPUQuota=35%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
