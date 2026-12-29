@@ -197,7 +197,7 @@ def render(meta,draft):
     label="✅ ОПУБЛИКОВАНО" if meta["kind"]=="act" else "🏛️ ЗАКОНОПРОЕКТ • НЕ ЗАКОН"
     region="\n📍 Региональный акт" if meta["block"]=="subjects" else ""
     stage=f"\n📌 Стадия: {meta['stage']}" if meta["kind"]=="bill" else ""
-    return (f"{label}{region}\n{'★'*stars}{'☆'*(5-stars)} • Влияние {stars}/5\n"
+    return (f"{label}{region}\nВлияние: {'★'*stars}{'☆'*(5-stars)}\n"
             f"{draft['headline']}\n\n"
             f"📝 Что меняется: {draft['what']}\n"
             f"👥 Кого касается: {draft['who']}\n"

@@ -10,7 +10,7 @@ class EditorialTest(unittest.TestCase):
         return dict(stars=4,headline="Тест",what="Предлагается изменение",who="Граждане",why="Цель указана",comment="Пока не закон",effective="Не вступил в силу",evidence=["Это точная цитата из документа"])
     def test_bill_status_and_rating(self):
         text=duma.render(self.meta(),self.draft())
-        self.assertIn("НЕ ЗАКОН",text);self.assertIn("★★★★☆",text)
+        self.assertIn("НЕ ЗАКОН",text);self.assertIn("Влияние: ★★★★☆",text);self.assertNotIn("4/5",text)
     def test_evidence_and_skip(self):
         self.assertTrue(duma.valid_draft(self.draft(),"Это точная цитата из документа."))
         self.assertFalse(duma.valid_draft(self.draft(),"Другой текст."))
